@@ -36,7 +36,8 @@ char* epr_assign_string(char** str_clone, const char* str)
 
 char* epr_create_string(unsigned int length)
 {
-    return (char*) calloc(length + 1, sizeof (char));
+    /* widen before adding 1: length == UINT_MAX must not wrap to calloc(0) */
+    return (char*) calloc((size_t) length + 1, sizeof (char));
 }
 
 

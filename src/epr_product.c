@@ -186,6 +186,12 @@ EPR_SProductId* epr_open_product(const char* product_file_path) {
 
     epr_log(e_log_info, "reading SPH");
     product_id->sph_record = epr_read_sph(product_id);
+    if (product_id->mph_record == NULL || product_id->sph_record == NULL) {
+        epr_close_product(product_id);
+        epr_set_err(e_err_invalid_record,
+                    "epr_open_product: can not read MPH or SPH");
+        return NULL;
+    }
     s_par = epr_set_dyn_dddb_params(product_id);
     if(s_par != 1) {
         epr_close_product(product_id);
@@ -194,6 +200,12 @@ EPR_SProductId* epr_open_product(const char* product_file_path) {
 
     epr_log(e_log_info, "reading all DSDs");
     product_id->dsd_array = epr_read_all_dsds(product_id);
+    if (product_id->dsd_array == NULL) {
+        epr_close_product(product_id);
+        epr_set_err(e_err_invalid_record,
+                    "epr_open_product: can not read DSDs");
+        return NULL;
+    }
     compare_ok = epr_compare_param(product_id);
     if (compare_ok == 0) {
         epr_close_product(product_id);

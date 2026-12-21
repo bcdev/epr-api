@@ -111,6 +111,11 @@ EPR_SRecord* epr_read_sph(EPR_SProductId* product_id)
     }
 
     field = epr_get_field(product_id->mph_record, "SPH_SIZE");
+    if (field == NULL) {
+        epr_set_err(e_err_invalid_value,
+            "epr_read_sph: wrong MPH: SPH_SIZE not found");
+        return NULL;
+    }
     sph_length = ((uint*) field->elems)[0];
     if (sph_length == 0) {
         epr_set_err(e_err_invalid_value,
@@ -118,10 +123,24 @@ EPR_SRecord* epr_read_sph(EPR_SProductId* product_id)
         return NULL;
     }
     field = epr_get_field(product_id->mph_record, "NUM_DSD");
+    if (field == NULL) {
+        epr_set_err(e_err_invalid_value,
+            "epr_read_sph: wrong MPH: NUM_DSD not found");
+        return NULL;
+    }
     dsd_number = ((uint*) field->elems)[0];
     if (dsd_number == 0) {
         epr_set_err(e_err_invalid_value,
             "epr_read_sph: wrong MPH: NUM_DSD must be > 0");
+        return NULL;
+    }
+
+    /* SPH_SIZE must cover the NUM_DSD DSD records and the whole header must fit
+     * in the file; 64-bit arithmetic so that neither product wraps. */
+    if ((unsigned long long) sph_length < (unsigned long long) dsd_number * EPR_DSD_SIZE ||
+        (unsigned long long) sph_length + EPR_MPH_SIZE > (unsigned long long) product_id->tot_size) {
+        epr_set_err(e_err_invalid_value,
+            "epr_read_sph: wrong MPH: SPH_SIZE is smaller than NUM_DSD*280 or larger than the file");
         return NULL;
     }
 
@@ -135,6 +154,10 @@ EPR_SRecord* epr_read_sph(EPR_SProductId* product_id)
     sph_without_dsd_length = sph_length - dsd_number * EPR_DSD_SIZE;
 
     code_block = epr_create_string(sph_without_dsd_length);
+    if (code_block == NULL) {
+        epr_set_err(e_err_out_of_memory, "epr_read_sph: out of memory");
+        return NULL;
+    }
     numread = fread(code_block, 1, sph_without_dsd_length, product_id->istream);
     if ((uint)numread != sph_without_dsd_length) {
         epr_set_err(e_err_file_read_error,
