@@ -259,6 +259,7 @@ EPR_SDSD* epr_read_each_dsd(FILE* envisat_source_file, int* pos)
     uint l;
     uint l_limit;
     char code_block[EPR_LINE_MAX_LENGTH];
+    char *ret = NULL;
     EPR_SDSD* dsd;
     int  ch = '"';
     char* tmp;
@@ -286,7 +287,14 @@ EPR_SDSD* epr_read_each_dsd(FILE* envisat_source_file, int* pos)
 
     for (l = 0; l <= l_limit; l++)
     {
-        fgets(code_block, EPR_LINE_MAX_LENGTH, envisat_source_file);
+        ret = fgets(code_block, EPR_LINE_MAX_LENGTH, envisat_source_file);
+	if (ret == NULL)
+        {
+            epr_free_dsd(dsd);
+            epr_set_err(e_err_invalid_data_format,
+                "epr_read_each_dsd: unable to read dataset name");
+            return NULL;
+	}
         if (strncmp (code_block, "DS_NAME=\"", EPR_LENGTH_DS_NAME_IDENTIFIER) == 0)
         {
             /* DS_NAME to be searched for */
@@ -307,7 +315,14 @@ EPR_SDSD* epr_read_each_dsd(FILE* envisat_source_file, int* pos)
             }
 
             /* DS_TYPE to be searched for */
-            fgets(code_block, EPR_LINE_MAX_LENGTH, envisat_source_file);
+            ret = fgets(code_block, EPR_LINE_MAX_LENGTH, envisat_source_file);
+            if (ret == NULL)
+            {
+                epr_free_dsd(dsd);
+                epr_set_err(e_err_invalid_data_format,
+                    "epr_read_each_dsd: unable to read dataset type");
+                return NULL;
+            }
             if (strncmp (code_block, "DS_TYPE=", EPR_LENGTH_DS_TYPE_IDENTIFIER) == 0)
             {
                 dsd->ds_type = epr_sub_string(code_block, EPR_LENGTH_DS_TYPE_IDENTIFIER, strlen(code_block) - EPR_LENGTH_DS_TYPE_IDENTIFIER - 1);
@@ -321,7 +336,14 @@ EPR_SDSD* epr_read_each_dsd(FILE* envisat_source_file, int* pos)
             }
 
             /* FILENAME to be searched for */
-            fgets(code_block, EPR_LINE_MAX_LENGTH, envisat_source_file);
+            ret = fgets(code_block, EPR_LINE_MAX_LENGTH, envisat_source_file);
+            if (ret == NULL)
+            {
+                epr_free_dsd(dsd);
+                epr_set_err(e_err_invalid_data_format,
+                    "epr_read_each_dsd: unable to read file name");
+                return NULL;
+            }
             if (strncmp (code_block, "FILENAME=\"", EPR_LENGTH_FILENAME_IDENTIFIER) == 0)
             {
                 if (((uint)strlen(code_block) != (uint)(EPR_LENGTH_DS_FILENAME_FIELD)) || ((uint)(strrchr(code_block, ch) - code_block) != (uint)(strlen(code_block) - 2)))
@@ -342,7 +364,14 @@ EPR_SDSD* epr_read_each_dsd(FILE* envisat_source_file, int* pos)
             }
 
             /* DS_OFFSET to be searched for */
-            fgets(code_block, EPR_LINE_MAX_LENGTH, envisat_source_file);
+            ret = fgets(code_block, EPR_LINE_MAX_LENGTH, envisat_source_file);
+            if (ret == NULL)
+            {
+                epr_free_dsd(dsd);
+                epr_set_err(e_err_invalid_data_format,
+                    "epr_read_each_dsd: unable to read dataset offset");
+                return NULL;
+            }
             if (strncmp (code_block, "DS_OFFSET=+", EPR_LENGTH_DS_OFFSEN_IDENTIFIER) == 0)
             {
                 if (((uint)strlen(code_block) != (uint)(EPR_LENGTH_DS_OFFSEN_FIELD)) || (strncmp(code_block + strlen(code_block) - strlen("<bytes>") - 1, "<bytes>", strlen("<bytes>")) != 0))
@@ -366,7 +395,14 @@ EPR_SDSD* epr_read_each_dsd(FILE* envisat_source_file, int* pos)
             }
 
             /* DS_SIZE to be searched for */
-            fgets(code_block, EPR_LINE_MAX_LENGTH, envisat_source_file);
+            ret = fgets(code_block, EPR_LINE_MAX_LENGTH, envisat_source_file);
+            if (ret == NULL)
+            {
+                epr_free_dsd(dsd);
+                epr_set_err(e_err_invalid_data_format,
+                    "epr_read_each_dsd: unable to read dataset size");
+                return NULL;
+            }
             if (strncmp (code_block, "DS_SIZE=+", EPR_LENGTH_DS_SIZE_IDENTIFIER) == 0)
             {
                 if (((uint)strlen(code_block) != (uint)(EPR_LENGTH_DS_SIZE_FIELD)) || (strncmp(code_block + strlen(code_block) - strlen("<bytes>") - 1, "<bytes>", strlen("<bytes>")) != 0))
@@ -389,7 +425,14 @@ EPR_SDSD* epr_read_each_dsd(FILE* envisat_source_file, int* pos)
             }
 
             /* NUM_DSR to be searched for */
-            fgets(code_block, EPR_LINE_MAX_LENGTH, envisat_source_file);
+            ret = fgets(code_block, EPR_LINE_MAX_LENGTH, envisat_source_file);
+            if (ret == NULL)
+            {
+                epr_free_dsd(dsd);
+                epr_set_err(e_err_invalid_data_format,
+                    "epr_read_each_dsd: unable to read the number of dataset records");
+                return NULL;
+            }
             if (strncmp (code_block, "NUM_DSR=+", EPR_LENGTH_NUM_DSR_IDENTIFIER) == 0)
             {
                 if ((uint)strlen(code_block) != (uint)(EPR_LENGTH_NUM_DSR_FIELD))
@@ -412,7 +455,14 @@ EPR_SDSD* epr_read_each_dsd(FILE* envisat_source_file, int* pos)
             }
 
             /* DSR_SIZE to be searched for */
-            fgets(code_block, EPR_LINE_MAX_LENGTH, envisat_source_file);
+            ret = fgets(code_block, EPR_LINE_MAX_LENGTH, envisat_source_file);
+            if (ret == NULL)
+            {
+                epr_free_dsd(dsd);
+                epr_set_err(e_err_invalid_data_format,
+                    "epr_read_each_dsd: unable to read dataset record size");
+                return NULL;
+            }
             if (strncmp (code_block, "DSR_SIZE=+", EPR_LENGTH_DSR_SIZE_IDENTIFIER) == 0)
             {
                 if (((uint)strlen(code_block) != (uint)(EPR_LENGTH_DSR_SIZE_FIELD)) || (strncmp(code_block + strlen(code_block) - strlen("<bytes>") - 1, "<bytes>", strlen("<bytes>")) != 0))
@@ -435,7 +485,7 @@ EPR_SDSD* epr_read_each_dsd(FILE* envisat_source_file, int* pos)
             }
 
             /* EMPTY LINE BETWEEN DSD's */
-            fgets(code_block, EPR_LINE_MAX_LENGTH, envisat_source_file);
+            ret = fgets(code_block, EPR_LINE_MAX_LENGTH, envisat_source_file);
             if ((strlen(code_block) > 0) && (code_block[0] != ' '))
             {
                 epr_free_dsd(dsd);
@@ -465,6 +515,7 @@ uint epr_find_first_dsd(FILE* envisat_source_file, uint sph_length)
 {
     uint l;
     char code_block[EPR_LINE_MAX_LENGTH];
+    char *ret = NULL;
 
     if (envisat_source_file == NULL)
     {
@@ -476,7 +527,9 @@ uint epr_find_first_dsd(FILE* envisat_source_file, uint sph_length)
     l = 0;
     while (l < sph_length)
     {
-        fgets(code_block, EPR_LINE_MAX_LENGTH, envisat_source_file);
+        ret = fgets(code_block, EPR_LINE_MAX_LENGTH, envisat_source_file);
+        if (ret == NULL)
+            break;
         if (strncmp (code_block, "DS_NAME=\"", EPR_LENGTH_DS_NAME_IDENTIFIER) == 0)
         {
             return l;

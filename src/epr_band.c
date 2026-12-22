@@ -129,10 +129,10 @@ EPR_SPtrArray* epr_create_band_ids(EPR_SProductId* product_id) {
         } else {
             band_id->scaling_method = b_tables[bt_index].descriptors[i].scale_method;
             /* 7: scaling_offset*/
-            strcpy (test_block, b_tables[bt_index].descriptors[i].scale_offset);
-            if (test_block == NULL) {
+            if (b_tables[bt_index].descriptors[i].scale_offset == NULL) {
                 band_id->scaling_offset = 0.0;
             } else {
+                strcpy (test_block, b_tables[bt_index].descriptors[i].scale_offset);
                 float scaling_offset = (float)atof(test_block);
                 if (epr_numeral_suspicion(test_block) == 1) {
                     band_id->scaling_offset = scaling_offset;
@@ -148,10 +148,10 @@ EPR_SPtrArray* epr_create_band_ids(EPR_SProductId* product_id) {
                 }
             }
             /* 8: scaling_factor*/
-            strcpy (test_block, b_tables[bt_index].descriptors[i].scale_factor);
-            if (test_block == NULL) {
+            if (b_tables[bt_index].descriptors[i].scale_factor == NULL) {
                 band_id->scaling_factor = 0.0;
             } else {
+                strcpy (test_block, b_tables[bt_index].descriptors[i].scale_factor);
                 float scaling_factor = (float)atof(test_block);
                 if (epr_numeral_suspicion(test_block) == 1) {
                     band_id->scaling_factor = scaling_factor;
