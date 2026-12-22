@@ -3,7 +3,7 @@
 
 
 ----------------------------------------------------------------------
-Changes from Version 2.3 to Version 2.3.1 (of DD. MMMM YYYY)
+Changes from Version 2.3 to Version 2.3.1 (of 22. December 2026)
 ----------------------------------------------------------------------
 
 1) Set the minimum required CMake version to 3.10 for compatibility
