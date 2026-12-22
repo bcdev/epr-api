@@ -50,4 +50,3 @@ EPR_SPtrArray* epr_create_dataset_ids(EPR_SProductId* product_id);
 
 #endif
 /* #ifndef EPR_DATASET_H_INCL */
-

@@ -163,5 +163,3 @@ void epr_log_message(EPR_ELogLevel log_level, const char* log_message)
             ptm->tm_sec,
             log_message);
 }
-
-

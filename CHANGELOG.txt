@@ -27,13 +27,13 @@ Changes from Version 2.2 to Version 2.3 (of 02. January 2026)
 13) Extend reader to read ATSR-2 files.
 14) Fix support for ASAR APS products (gh-20).
 15) Fix support for ASA_WVI_1P (gh-9 and gh-21).
-16) Add support for MERIS IODD8 (gh-11 and gh-22). 
+16) Add support for MERIS IODD8 (gh-11 and gh-22).
 
 
 ----------------------------------------------------------------------
 Changes from Version 2.1 to Version 2.2 (of 31. July 2010)
 ----------------------------------------------------------------------
-Generally replaced usage of data type "long" by "int" since "long" is 
+Generally replaced usage of data type "long" by "int" since "long" is
 ambiguous with respect to 32bit and 64bit operating systems.
 
 ----------------------------------------------------------------------
@@ -193,4 +193,3 @@ Changes from Version 1.0 to Version 1.1
    'epr_free_band_id' is no longer part of the public API.
    The dataset IDs retrieved with the 'epr_get_band_id' function
    do not require an explicit destruction.
-

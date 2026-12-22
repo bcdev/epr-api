@@ -126,5 +126,3 @@ void* epr_get_ptr_array_elem_at(const EPR_SPtrArray* ptr_array, unsigned int ind
     assert(index < ptr_array->length);
     return ptr_array->elems[index];
 }
-
-

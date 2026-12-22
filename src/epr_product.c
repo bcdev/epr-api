@@ -506,6 +506,3 @@ uint epr_compute_scene_height(const EPR_SProductId* product_id) {
 
     return min_num_mds_recs;
 }
-
-
-

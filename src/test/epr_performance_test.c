@@ -62,7 +62,7 @@ int main(int argc, char *argv[])
 
             /**
              * Sum up all values in the raster. We do not care about the actual data type of the band or overflows,
-             * there is no further meaning behind this calculation. We just want to avoid that the compiler 
+             * there is no further meaning behind this calculation. We just want to avoid that the compiler
              * removes these calls because their result is seemingly unused.
              */
             uint row, col;

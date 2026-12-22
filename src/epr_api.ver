@@ -218,4 +218,3 @@ EPR_API_2.3 {
         epr_detect_asar_sw_version;
         *;
 } EPR_API_2.2;
-

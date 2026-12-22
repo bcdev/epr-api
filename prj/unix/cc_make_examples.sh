@@ -50,5 +50,3 @@ then
 else
     echo "--> write_ndvi compiled successful"
 fi
-
-
