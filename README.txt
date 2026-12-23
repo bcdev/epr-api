@@ -1,9 +1,9 @@
                                  README
 
                      ENVISAT Product Reader API for C
-                              Version 2.3.1
+                              Version 2.3.2dev
 
-                            22. December 2026
+                            DD. MMMM YYYY
 
 
 Contents
